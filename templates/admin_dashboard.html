@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Admin • All Issues</h2>
+    <form method="get" class="actions">
+      <input class="input" name="area" placeholder="Filter by area" value="{{ selected_area }}">
+      <select class="input" name="status">
+        <option value="" {% if not selected_status %}selected{% endif %}>All Statuses</option>
+        {% for s in ['Pending', 'In Progress', 'Resolved'] %}
+          <option value="{{ s }}" {% if selected_status==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn small" type="submit">Apply</button>
+    </form>
+  </div>
+  {% if issues %}
+    <div class="grid">
+      {% for i in issues %}
+        <div class="card">
+          <div class="actions" style="justify-content:space-between; align-items:center;">
+            <h3 style="margin:.2rem 0;">#{{ i.id }} • {{ i.title }}</h3>
+            <span class="tag">{{ i.status }}</span>
+          </div>
+          <p><strong>User:</strong> {{ i.reporter.username }} • <strong>Area:</strong> {{ i.area }} • <strong>Address:</strong> {{ i.address }}</p>
+          <p>{{ i.description }}</p>
+          {% if i.photo %}
+            <img class="issue-photo" src="{{ url_for('static', filename=i.photo) }}" alt="Issue photo">
+          {% endif %}
+          <div class="actions">
+            <form class="inline" method="post" action="{{ url_for('admin.set_status', issue_id=i.id) }}">
+              <select name="status" class="input">
+                {% for s in ['Pending', 'In Progress', 'Resolved'] %}
+                  <option value="{{ s }}" {% if i.status==s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+              </select>
+              <button class="btn small" type="submit">Update</button>
+            </form>
+          </div>
+          <small>Created: {{ i.created_at.strftime('%Y-%m-%d %H:%M') }} • Updated: {{ i.updated_at.strftime('%Y-%m-%d %H:%M') }}</small>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No issues found.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Report a Roadside Issue</h2>
+  <form method="post" enctype="multipart/form-data" class="grid">
+    <div class="grid two">
+      <div>
+        <label>Title</label>
+        <input class="input" name="title" placeholder="e.g., Pothole near market" required>
+      </div>
+      <div>
+        <label>Area</label>
+        <input class="input" name="area" placeholder="Neighborhood/Locality" required>
+      </div>
+    </div>
+    <div class="grid two">
+      <div>
+        <label>Address</label>
+        <input class="input" name="address" placeholder="Street address" required>
+      </div>
+      <div>
+        <label>Photo (optional)</label>
+        <input class="input" type="file" name="photo" accept="image/*">
+      </div>
+    </div>
+    <div>
+      <label>Description</label>
+      <textarea name="description" rows="4" placeholder="Explain the issue and any details" required></textarea>
+    </div>
+    <button class="btn" type="submit">Submit Issue</button>
+  </form>
+{% endblock %}

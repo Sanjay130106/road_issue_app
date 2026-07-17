@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Your Issues</h2>
+    <a class="btn small" href="{{ url_for('user.report_issue') }}">Report New</a>
+  </div>
+  {% if issues %}
+    <div class="grid">
+      {% for i in issues %}
+        <div class="card">
+          <div class="actions" style="justify-content:space-between; align-items:center;">
+            <h3 style="margin:.2rem 0;">{{ i.title }}</h3>
+            <span class="tag">{{ i.status }}</span>
+          </div>
+          <p><strong>Area:</strong> {{ i.area }} • <strong>Address:</strong> {{ i.address }}</p>
+          <p>{{ i.description }}</p>
+          {% if i.photo %}
+            <img class="issue-photo" src="{{ url_for('static', filename=i.photo) }}" alt="Issue photo">
+          {% endif %}
+          <small>Reported on {{ i.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No issues yet. <a href="{{ url_for('user.report_issue') }}">Report your first issue</a>.</p>
+  {% endif %}
+{% endblock %}
